@@ -7,8 +7,10 @@
     "dev": "tsx server.ts",
     "start": "node server.ts",
     "build": "vite build",
+    "build:exe": "node scripts/build-windows-exe.mjs",
+    "test": "tsx --test src/utils/hardwareOptimizer.test.ts",
     "preview": "vite preview",
-    "clean": "rm -rf dist server.js",
+    "clean": "rm -rf dist release server.js",
     "lint": "tsc --noEmit"
   },
   "dependencies": {

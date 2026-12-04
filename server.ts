@@ -1,9 +1,9 @@
 import 'dotenv/config';
 import express from 'express';
+import fs from 'fs';
 import http from 'http';
 import multer from 'multer';
 import path from 'path';
-import { createServer as createViteServer } from 'vite';
 import {
   deleteTranscriptById,
   getDb,
@@ -393,6 +393,7 @@ async function startServer() {
 
   // Vite dev middleware vs static production dist
   if (process.env.NODE_ENV !== 'production') {
+    const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: {
         middlewareMode: true,
@@ -402,7 +403,9 @@ async function startServer() {
     });
     app.use(vite.middlewares);
   } else {
-    const distDir = path.resolve(process.cwd(), 'dist');
+    const cwdDist = path.resolve(process.cwd(), 'dist');
+    const exeDist = path.resolve(path.dirname(process.execPath), 'dist');
+    const distDir = fs.existsSync(cwdDist) ? cwdDist : exeDist;
     app.use(express.static(distDir));
     app.get('*', (_req, res) => {
       res.sendFile(path.join(distDir, 'index.html'));
