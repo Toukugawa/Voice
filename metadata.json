@@ -1,0 +1,6 @@
+{
+  "name": "Kestrel Voice",
+  "description": "Discord voice channel live transcription and Asian-to-English translation console with searchable speaker database, Whisper API integration, Applio local RVC pipeline, and G513QY RX 6800M GPU/VRAM tuning.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
